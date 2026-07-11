@@ -7,6 +7,17 @@ public class EnemyRanged : EnemyBase
     public float keepDistance = 4f;
     public float bulletSpeed = 5f;
 
+    private bool hasSpeedParam;
+    private bool hasAttackParam;
+
+    protected override void Start()
+    {
+        base.Start();
+
+        hasSpeedParam = HasParam(anim, "Speed", AnimatorControllerParameterType.Float);
+        hasAttackParam = HasParam(anim, "attack", AnimatorControllerParameterType.Trigger);
+    }
+
     protected override void Update()
     {
         base.Update();
@@ -21,18 +32,25 @@ public class EnemyRanged : EnemyBase
             {
                 Vector2 dir = (transform.position - player.position).normalized;
                 rb.linearVelocity = dir * moveSpeed;
+
+                if (hasSpeedParam) anim.SetFloat("Speed", moveSpeed);
             }
             else if (dist > keepDistance + 1f)
             {
                 Vector2 dir = (player.position - transform.position).normalized;
                 rb.linearVelocity = dir * (moveSpeed * 0.5f);
+
+                if (hasSpeedParam) anim.SetFloat("Speed", moveSpeed * 0.5f);
             }
             else
             {
                 rb.linearVelocity = Vector2.zero;
+                if (hasSpeedParam) anim.SetFloat("Speed", 0f);
+
                 if (attackTimer <= 0f)
                 {
                     Shoot();
+                    if (hasAttackParam) anim.SetTrigger("attack");
                     attackTimer = attackCooldown;
                 }
             }
@@ -40,6 +58,7 @@ public class EnemyRanged : EnemyBase
         else
         {
             rb.linearVelocity = Vector2.zero;
+            if (hasSpeedParam) anim.SetFloat("Speed", 0f);
         }
     }
 

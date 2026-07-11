@@ -12,20 +12,35 @@ public class EnemyBase : MonoBehaviour
     public float attackCooldown = 1f;
     public System.Action OnDiedCallback;
 
+    [Header("Drop Xu")]
+    public GameObject coinPrefab;
+    public int minCoin = 1;
+    public int maxCoin = 3;
+
     protected int currentHP;
     protected float attackTimer;
     protected Transform player;
     protected Rigidbody2D rb;
     protected SpriteRenderer sr;
+    protected Animator anim;
     protected bool isDead = false;
+
+    protected bool hasHurtParam;
+    protected bool hasDieParam;
 
     protected virtual void Start()
     {
         currentHP = maxHP;
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>();
+
+        hasHurtParam = HasParam(anim, "Hurt", AnimatorControllerParameterType.Trigger);
+        hasDieParam = HasParam(anim, "Die", AnimatorControllerParameterType.Trigger);
+
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) player = p.transform;
+        Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("Player"));
     }
 
     protected virtual void Update()
@@ -39,7 +54,15 @@ public class EnemyBase : MonoBehaviour
         if (isDead) return;
         currentHP -= dmg;
         StartCoroutine(HitFlash());
-        if (currentHP <= 0) Die();
+
+        if (currentHP <= 0)
+        {
+            Die();
+        }
+        else
+        {
+            if (hasHurtParam) anim.SetTrigger("Hurt");
+        }
     }
 
     System.Collections.IEnumerator HitFlash()
@@ -52,8 +75,15 @@ public class EnemyBase : MonoBehaviour
     protected virtual void Die()
     {
         isDead = true;
-        OnDiedCallback?.Invoke();  
-        Destroy(gameObject, 0.1f);
+
+        if (hasDieParam) anim.SetTrigger("Die");
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+
+        OnDiedCallback?.Invoke();
+        DropCoins();
+
+        float destroyDelay = hasDieParam ? 1.2f : 0.1f;
+        Destroy(gameObject, destroyDelay);
     }
 
     protected float DistanceToPlayer()
@@ -65,12 +95,38 @@ public class EnemyBase : MonoBehaviour
     protected void FlipTowardPlayer()
     {
         if (player == null || sr == null) return;
-        sr.flipX = player.position.x < transform.position.x;
+        sr.flipX = player.position.x > transform.position.x;
     }
 
     protected void DealDamageToPlayer()
     {
         if (player == null) return;
         Debug.Log($"{enemyName} đánh player {damage} dmg");
+    }
+
+    void DropCoins()
+    {
+        if (coinPrefab == null) return;
+
+        int amount = Random.Range(minCoin, maxCoin + 1);
+        for (int i = 0; i < amount; i++)
+        {
+            Vector3 offset = new Vector3(
+                Random.Range(-0.5f, 0.5f),
+                Random.Range(-0.5f, 0.5f),
+                0
+            );
+            Instantiate(coinPrefab, transform.position + offset, Quaternion.identity);
+        }
+    }
+
+    protected bool HasParam(Animator a, string name, AnimatorControllerParameterType type)
+    {
+        if (a == null) return false;
+        foreach (var p in a.parameters)
+        {
+            if (p.name == name && p.type == type) return true;
+        }
+        return false;
     }
 }

@@ -17,7 +17,13 @@ public class RoomSpawner : MonoBehaviour
     public int maxAlive = 15;
 
     [Header("Vùng spawn random trong phòng")]
-    public Vector2 roomSize = new Vector2(10f, 6f); // chiều rộng x chiều cao phòng
+    public Vector2 roomSize = new Vector2(10f, 6f);
+
+    [Header("Cửa ra vào")]
+    public List<Door> doors;
+
+    [Header("Thời gian delay khóa cửa")]
+    public float lockDelay = 1f;
 
     private int remainingEnemies;
     private int currentAlive = 0;
@@ -28,7 +34,15 @@ public class RoomSpawner : MonoBehaviour
         if (hasSpawned || isCleared) return;
         hasSpawned = true;
         remainingEnemies = totalEnemies;
+        StartCoroutine(LockDelay());
         StartCoroutine(SpawnLoop());
+    }
+
+    IEnumerator LockDelay()
+    {
+        yield return new WaitForSeconds(lockDelay);
+        foreach (var door in doors)
+            door?.LockDoor();
     }
 
     IEnumerator SpawnLoop()
@@ -45,7 +59,6 @@ public class RoomSpawner : MonoBehaviour
         {
             while (remainingEnemies > 0 && currentAlive < maxAlive)
             {
-                // Random vị trí trong phòng
                 Vector3 randomPos = GetRandomPositionInRoom();
                 int index = Random.Range(0, enemyPrefabs.Count);
                 SpawnOne(enemyPrefabs[index], randomPos);
@@ -57,8 +70,7 @@ public class RoomSpawner : MonoBehaviour
 
             if (remainingEnemies <= 0 && currentAlive <= 0)
             {
-                isCleared = true;
-                Debug.Log("Phòng đã cleared!");
+                OnRoomCleared();
                 yield break;
             }
         }
@@ -66,7 +78,6 @@ public class RoomSpawner : MonoBehaviour
 
     Vector3 GetRandomPositionInRoom()
     {
-        // Lấy vị trí random trong vùng roomSize, tính từ tâm EnemySpawner
         float x = Random.Range(-roomSize.x / 2f, roomSize.x / 2f);
         float y = Random.Range(-roomSize.y / 2f, roomSize.y / 2f);
         return transform.position + new Vector3(x, y, 0);
@@ -87,7 +98,14 @@ public class RoomSpawner : MonoBehaviour
         currentAlive--;
     }
 
-    // Hiển thị vùng spawn trong Scene view để dễ chỉnh
+    void OnRoomCleared()
+    {
+        isCleared = true;
+        Debug.Log($"{gameObject.name} cleared! Mở cửa!");
+        foreach (var door in doors)
+            door?.UnlockDoor();
+    }
+
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
