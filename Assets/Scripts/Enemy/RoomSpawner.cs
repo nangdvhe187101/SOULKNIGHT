@@ -19,11 +19,13 @@ public class RoomSpawner : MonoBehaviour
     [Header("Vùng spawn random trong phòng")]
     public Vector2 roomSize = new Vector2(10f, 6f);
 
-    [Header("Cửa ra vào")]
+    [Header("Cửa ra vào (khóa khi đang combat, mở khi dọn xong)")]
     public List<Door> doors;
 
     [Header("Thời gian delay khóa cửa")]
     public float lockDelay = 1f;
+
+    public System.Action OnRoomClearedEvent;
 
     private int remainingEnemies;
     private int currentAlive = 0;
@@ -104,6 +106,8 @@ public class RoomSpawner : MonoBehaviour
         Debug.Log($"{gameObject.name} cleared! Mở cửa!");
         foreach (var door in doors)
             door?.UnlockDoor();
+
+        OnRoomClearedEvent?.Invoke();
     }
 
     void OnDrawGizmosSelected()
