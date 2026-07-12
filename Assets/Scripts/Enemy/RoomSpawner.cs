@@ -34,6 +34,14 @@ public class RoomSpawner : MonoBehaviour
         if (hasSpawned || isCleared) return;
         hasSpawned = true;
         remainingEnemies = totalEnemies;
+
+        // Nếu phòng không có quái (ví dụ phòng Start), lập tức báo Clear để mở cửa!
+        if (totalEnemies <= 0 && !isBossRoom)
+        {
+            OnRoomCleared();
+            return;
+        }
+
         StartCoroutine(LockDelay());
         StartCoroutine(SpawnLoop());
     }

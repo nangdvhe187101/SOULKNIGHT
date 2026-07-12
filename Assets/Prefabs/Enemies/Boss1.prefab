@@ -122,7 +122,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 547910251586419615, guid: f19d031efbf939e4d90481b1e4c42e5d, type: 3}
+  m_Sprite: {fileID: -5023263419458231840, guid: abb602de50b55054e978833d6c666597, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -178,6 +178,13 @@ MonoBehaviour:
   detectionRange: 10
   attackRange: 3
   attackCooldown: 3
+  isBoss: 1
+  coinPrefab: {fileID: 0}
+  minCoin: 1
+  maxCoin: 3
+  portalPrefab: {fileID: 0}
+  healthPotionPrefab: {fileID: 0}
+  dropPotionChance: 0.2
 --- !u!95 &2998037484433197439
 Animator:
   serializedVersion: 7

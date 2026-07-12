@@ -10,6 +10,7 @@ public class EnemyBase : MonoBehaviour
     public float detectionRange = 6f;
     public float attackRange = 1f;
     public float attackCooldown = 1f;
+    public bool isBoss = false;
     public System.Action OnDiedCallback;
 
     [Header("Drop Xu")]
@@ -30,6 +31,12 @@ public class EnemyBase : MonoBehaviour
 
     protected virtual void Start()
     {
+        if (Map3LevelManager.Instance != null)
+        {
+            maxHP = Map3LevelManager.Instance.GetMap3HP(maxHP);
+            damage = Map3LevelManager.Instance.GetMap3Damage(damage);
+        }
+
         currentHP = maxHP;
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
@@ -72,6 +79,9 @@ public class EnemyBase : MonoBehaviour
         sr.color = Color.white;
     }
 
+    [Header("Portal Dịch Chuyển (Cho Boss)")]
+    public GameObject portalPrefab;
+
     protected virtual void Die()
     {
         isDead = true;
@@ -81,6 +91,21 @@ public class EnemyBase : MonoBehaviour
 
         OnDiedCallback?.Invoke();
         DropCoins();
+
+        if (isBoss)
+        {
+            if (portalPrefab != null)
+            {
+                // Sinh ra cổng dịch chuyển sau khi Boss chết
+                Instantiate(portalPrefab, transform.position, Quaternion.identity);
+                Debug.Log("Đã sinh ra cổng dịch chuyển!");
+            }
+            else if (Map3LevelManager.Instance != null)
+            {
+                // Dành riêng cho Map 3: Không có cổng thì phá đảo luôn
+                Map3LevelManager.Instance.WinGame();
+            }
+        }
 
         float destroyDelay = hasDieParam ? 1.2f : 0.1f;
         Destroy(gameObject, destroyDelay);
@@ -104,19 +129,28 @@ public class EnemyBase : MonoBehaviour
         Debug.Log($"{enemyName} đánh player {damage} dmg");
     }
 
+    [Header("Drop Máu (Tỉ lệ 20%)")]
+    public GameObject healthPotionPrefab;
+    [Range(0f, 1f)]
+    public float dropPotionChance = 0.2f;
+
     void DropCoins()
     {
-        if (coinPrefab == null) return;
-
-        int amount = Random.Range(minCoin, maxCoin + 1);
-        for (int i = 0; i < amount; i++)
+        if (coinPrefab != null)
         {
-            Vector3 offset = new Vector3(
-                Random.Range(-0.5f, 0.5f),
-                Random.Range(-0.5f, 0.5f),
-                0
-            );
-            Instantiate(coinPrefab, transform.position + offset, Quaternion.identity);
+            int amount = Random.Range(minCoin, maxCoin + 1);
+            for (int i = 0; i < amount; i++)
+            {
+                Vector3 offset = new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(-0.5f, 0.5f), 0);
+                Instantiate(coinPrefab, transform.position + offset, Quaternion.identity);
+            }
+        }
+
+        // Drop Health Potion
+        if (healthPotionPrefab != null && Random.value <= dropPotionChance)
+        {
+            Vector3 offset = new Vector3(Random.Range(-0.5f, 0.5f), Random.Range(-0.5f, 0.5f), 0);
+            Instantiate(healthPotionPrefab, transform.position + offset, Quaternion.identity);
         }
     }
 
