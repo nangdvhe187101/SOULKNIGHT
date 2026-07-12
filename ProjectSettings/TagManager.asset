@@ -53,6 +53,9 @@ TagManager:
   - name: Enemy
     uniqueID: 2405257171
     locked: 0
+  - name: Coin
+    uniqueID: 451260295
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
