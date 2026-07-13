@@ -25,6 +25,7 @@ public class RoomSpawner : MonoBehaviour
     [Header("Thời gian delay khóa cửa")]
     public float lockDelay = 1f;
 
+    
     public System.Action OnRoomClearedEvent;
 
     private int remainingEnemies;
@@ -106,7 +107,6 @@ public class RoomSpawner : MonoBehaviour
         Debug.Log($"{gameObject.name} cleared! Mở cửa!");
         foreach (var door in doors)
             door?.UnlockDoor();
-
         OnRoomClearedEvent?.Invoke();
     }
 

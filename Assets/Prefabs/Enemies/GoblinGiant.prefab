@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6991509978530943591}
   - component: {fileID: 1899827864029919945}
   - component: {fileID: 4512411288239247158}
+  - component: {fileID: 7010940620878208684}
   m_Layer: 6
   m_Name: GoblinGiant
   m_TagString: Untagged
@@ -180,3 +181,25 @@ MonoBehaviour:
   coinPrefab: {fileID: 8132611214814634075, guid: bb53a11a8cd1276409ed851e24b1f9bc, type: 3}
   minCoin: 1
   maxCoin: 3
+--- !u!95 &7010940620878208684
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2487423158171000213}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f134a094763b588468035ac6cb881122, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

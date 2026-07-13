@@ -17,6 +17,10 @@ public class LevelFlowManager : MonoBehaviour
     [Tooltip("Sắp xếp đúng thứ tự bạn muốn người chơi phải đi qua, từ trên xuống dưới")]
     public List<ProgressionStep> progression;
 
+    [Header("Cổng thoát sang level tiếp theo")]
+    [Tooltip("Kéo GameObject cổng dịch chuyển (có script LevelExit) vào đây. Nó sẽ tự mở khi dọn xong TẤT CẢ phòng trong Progression")]
+    public LevelExit exitDoor;
+
     void Start()
     {
         foreach (var step in progression)
@@ -27,6 +31,8 @@ public class LevelFlowManager : MonoBehaviour
                 if (door != null) door.LockDoor();
             }
         }
+
+        if (exitDoor != null) exitDoor.Lock();
 
         for (int i = 0; i < progression.Count; i++)
         {
@@ -43,7 +49,8 @@ public class LevelFlowManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("Đã dọn xong TẤT CẢ phòng theo thứ tự! Có thể mở cửa qua level tại đây.");
+                    Debug.Log("Đã dọn xong TẤT CẢ phòng theo thứ tự! Mở cổng sang level tiếp theo.");
+                    if (exitDoor != null) exitDoor.Unlock();
                 }
             };
         }
