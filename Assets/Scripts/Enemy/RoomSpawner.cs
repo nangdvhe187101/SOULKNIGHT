@@ -25,7 +25,7 @@ public class RoomSpawner : MonoBehaviour
     [Header("Thời gian delay khóa cửa")]
     public float lockDelay = 1f;
 
-    
+
     public System.Action OnRoomClearedEvent;
 
     private int remainingEnemies;
@@ -52,12 +52,7 @@ public class RoomSpawner : MonoBehaviour
     {
         yield return new WaitForSeconds(0.3f);
 
-        if (isBossRoom && bossPrefab != null)
-        {
-            SpawnOne(bossPrefab, transform.position);
-            yield break;
-        }
-
+        // 1) Spawn hết quái thường trước (nếu totalEnemies = 0 thì bỏ qua luôn)
         while (remainingEnemies > 0 || currentAlive > 0)
         {
             while (remainingEnemies > 0 && currentAlive < maxAlive)
@@ -73,10 +68,21 @@ public class RoomSpawner : MonoBehaviour
 
             if (remainingEnemies <= 0 && currentAlive <= 0)
             {
-                OnRoomCleared();
-                yield break;
+                break; // hết quái thường, thoát vòng lặp để xử lý boss (nếu có)
             }
         }
+
+        // Nếu là phòng boss, spawn boss SAU KHI quái thường đã dọn sạch
+        if (isBossRoom && bossPrefab != null)
+        {
+            yield return new WaitForSeconds(0.5f);
+            SpawnOne(bossPrefab, transform.position);
+
+            // Chờ tới khi boss chết mới coi là dọn xong phòng
+            yield return new WaitUntil(() => currentAlive <= 0);
+        }
+
+        OnRoomCleared();
     }
 
     Vector3 GetRandomPositionInRoom()

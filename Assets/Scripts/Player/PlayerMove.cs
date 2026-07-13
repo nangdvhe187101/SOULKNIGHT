@@ -22,5 +22,21 @@ public class PlayerMove : MonoBehaviour
             move.x = 1;
 
         rb.linearVelocity = move.normalized * speed;
+
+        // Cheat: nhấn K để giết hết quái trong scene
+        if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            KillAllEnemies();
+        }
+    }
+
+    void KillAllEnemies()
+    {
+        EnemyBase[] enemies = FindObjectsByType<EnemyBase>();
+        foreach (var enemy in enemies)
+        {
+            enemy.TakeDamage(999999);
+        }
+        Debug.Log($"[Cheat] Đã giết {enemies.Length} quái.");
     }
 }

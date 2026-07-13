@@ -179,8 +179,15 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 2
   coinPrefab: {fileID: 8132611214814634075, guid: bb53a11a8cd1276409ed851e24b1f9bc, type: 3}
-  minCoin: 1
-  maxCoin: 3
+  healthPotionPrefab: {fileID: 494698529002820156, guid: 9b67e2b5de9cb3d44b1e0224c28513a5, type: 3}
+  manaPotionPrefab: {fileID: 4298378297941671011, guid: a236ace5ba46ba248b60287b8d1b3818, type: 3}
+  shieldPotionPrefab: {fileID: 3738060433203766204, guid: 76bbf197dff4c9d4993bd5fce7e4f7dd, type: 3}
+  coinDropPercent: 50
+  healthDropPercent: 10
+  manaDropPercent: 10
+  shieldDropPercent: 5
+  minCoinDrop: 1
+  maxCoinDrop: 3
 --- !u!95 &6514587488730684110
 Animator:
   serializedVersion: 7

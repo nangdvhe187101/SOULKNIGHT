@@ -12,10 +12,33 @@ public class EnemyBase : MonoBehaviour
     public float attackCooldown = 1f;
     public System.Action OnDiedCallback;
 
-    [Header("Drop Xu")]
+    [Header("Rơi đồ khi chết")]
+    [Tooltip("Prefab đồng xu")]
     public GameObject coinPrefab;
-    public int minCoin = 1;
-    public int maxCoin = 3;
+    [Tooltip("Prefab bình máu")]
+    public GameObject healthPotionPrefab;
+    [Tooltip("Prefab bình mana")]
+    public GameObject manaPotionPrefab;
+    [Tooltip("Prefab khiên")]
+    public GameObject shieldPotionPrefab;
+
+    [Header("Tỷ lệ rơi đồ (đơn vị %, phần còn lại tự động là KHÔNG rơi gì)")]
+    [Range(0f, 100f)]
+    [Tooltip("VD 50 = 50% cơ hội rơi Coin")]
+    public float coinDropPercent = 50f;
+    [Range(0f, 100f)]
+    [Tooltip("VD 10 = 10% cơ hội rơi Bình máu")]
+    public float healthDropPercent = 10f;
+    [Range(0f, 100f)]
+    [Tooltip("VD 10 = 10% cơ hội rơi Bình mana")]
+    public float manaDropPercent = 10f;
+    [Range(0f, 100f)]
+    [Tooltip("VD 5 = 5% cơ hội rơi Khiên")]
+    public float shieldDropPercent = 5f;
+    // Phần còn lại (100 - coin - health - mana - shield) tự động là không rơi gì, không cần chỉnh field riêng
+
+    public int minCoinDrop = 1;
+    public int maxCoinDrop = 3;
 
     protected int currentHP;
     protected float attackTimer;
@@ -80,7 +103,7 @@ public class EnemyBase : MonoBehaviour
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
         OnDiedCallback?.Invoke();
-        DropCoins();
+        DropLoot();
 
         float destroyDelay = hasDieParam ? 1.2f : 0.1f;
         Destroy(gameObject, destroyDelay);
@@ -104,11 +127,38 @@ public class EnemyBase : MonoBehaviour
         Debug.Log($"{enemyName} đánh player {damage} dmg");
     }
 
-    void DropCoins()
+    // Random rơi đồ theo % cụ thể: Coin / Bình máu / Bình mana / Không rơi gì (phần còn lại)
+    void DropLoot()
+    {
+        float roll = Random.Range(0f, 100f);
+
+        if (roll < coinDropPercent)
+        {
+            SpawnCoins();
+        }
+        else if (roll < coinDropPercent + healthDropPercent)
+        {
+            if (healthPotionPrefab != null)
+                Instantiate(healthPotionPrefab, transform.position, Quaternion.identity);
+        }
+        else if (roll < coinDropPercent + healthDropPercent + manaDropPercent)
+        {
+            if (manaPotionPrefab != null)
+                Instantiate(manaPotionPrefab, transform.position, Quaternion.identity);
+        }
+        else if (roll < coinDropPercent + healthDropPercent + manaDropPercent + shieldDropPercent)
+        {
+            if (shieldPotionPrefab != null)
+                Instantiate(shieldPotionPrefab, transform.position, Quaternion.identity);
+        }
+        // else: rơi vào phần trăm còn lại -> không rơi gì cả, không cần code thêm
+    }
+
+    void SpawnCoins()
     {
         if (coinPrefab == null) return;
 
-        int amount = Random.Range(minCoin, maxCoin + 1);
+        int amount = Random.Range(minCoinDrop, maxCoinDrop + 1);
         for (int i = 0; i < amount; i++)
         {
             Vector3 offset = new Vector3(

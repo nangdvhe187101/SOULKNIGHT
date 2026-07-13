@@ -174,10 +174,13 @@ MonoBehaviour:
   enemyName: Boss1
   maxHP: 500
   damage: 30
-  moveSpeed: 3
+  moveSpeed: 4
   detectionRange: 10
   attackRange: 3
-  attackCooldown: 3
+  attackCooldown: 1
+  coinPrefab: {fileID: 0}
+  minCoin: 1
+  maxCoin: 3
 --- !u!95 &2998037484433197439
 Animator:
   serializedVersion: 7

@@ -66008,6 +66008,7 @@ MonoBehaviour:
   isCleared: 0
   enemyPrefabs:
   - {fileID: 8372655236018009941, guid: 8b55094948367de43a216ae1aa15f0f3, type: 3}
+  - {fileID: 8372655236018009941, guid: 8b55094948367de43a216ae1aa15f0f3, type: 3}
   bossPrefab: {fileID: 5302288426052146961, guid: 6548a9836561c4b40bb32e8405162deb, type: 3}
   totalEnemies: 50
   maxAlive: 25
