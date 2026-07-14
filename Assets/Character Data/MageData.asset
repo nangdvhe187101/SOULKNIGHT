@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9a9e77df5879f47a10b655012e9e0c, type: 3}
+  m_Name: MageData
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: Mage
+  characterIndex: 3
+  characterSprite: {fileID: 1542857024, guid: f21f360a8e8b9e4488f2ad3797f30160, type: 3}
+  hpValue: 5
+  shieldValue: 2
+  energyValue: 10
+  weaponIcon: {fileID: 3203326227759660990, guid: 6b0869ea846b8d2478c87fd1e2dfc7d9, type: 3}
+  skillIcon: {fileID: 6328108302496912466, guid: d3524f2965fb4b341bf0eba7b92ebc24, type: 3}
+  skillName: "S\u1EA5m ch\u1EDBp"
+  skillDescription: "Ph\xF3ng ra m\u1ED9t tia s\xE9t m\u1EA1nh m\u1EBD g\xE2y s\xE1t
+    th\u01B0\u01A1ng, l\xE0m cho\xE1ng v\xE0 g\xE2y hi\u1EC7u \u1EE9ng \u0111i\u1EC7n
+    gi\u1EADt l\xEAn k\u1EBB th\xF9. Tia s\xE9t c\xF3 th\u1EC3 lan truy\u1EC1n t\u1ED1i
+    \u0111a 4 l\u1EA7n gi\u1EEFa c\xE1c m\u1EE5c ti\xEAu."
+  starRating: 3
+  defaultWeaponPrefab: {fileID: 0}
+  defaultWeaponSprite: {fileID: 0}
+  bulletPrefab: {fileID: 5644580114968031962, guid: b8f20088f98ecf14f93c36b47d4cf66c, type: 3}
+  fireRate: 0.7
+  damage: 30
+  bulletSpeed: 7

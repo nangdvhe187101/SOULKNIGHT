@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9a9e77df5879f47a10b655012e9e0c, type: 3}
+  m_Name: ElfData
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: Elf
+  characterIndex: 2
+  characterSprite: {fileID: 1868534269, guid: 123013449c1d39e4fbc7e9717d356baf, type: 3}
+  hpValue: 4
+  shieldValue: 4
+  energyValue: 7
+  weaponIcon: {fileID: 21300000, guid: 10301a040e220a34297ce8367eecd50f, type: 3}
+  skillIcon: {fileID: 21300000, guid: f66ec18037b98a541bddfd946bdf49d3, type: 3}
+  skillName: "ng\u1EAFn b\u1EAFn"
+  skillDescription: "ng\u1EAFn b\u1EAFn n\u1ED5"
+  starRating: 3
+  defaultWeaponPrefab: {fileID: 0}
+  defaultWeaponSprite: {fileID: 0}
+  bulletPrefab: {fileID: 8789815460941642511, guid: c117e9644de9b654fbe3523d94ba4275, type: 3}
+  fireRate: 0.6
+  damage: 25
+  bulletSpeed: 8

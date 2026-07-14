@@ -2,14 +2,24 @@ using UnityEngine;
 
 public class ManaPotion : MonoBehaviour
 {
-    [Header("Chỉ số bình mana")]
-    public int manaAmount = 20;
+    public int manaAmount = 1;
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
 
-        Debug.Log($"Nhặt được bình mana, hồi {manaAmount} mana (chưa gắn vào Player).");
+        PlayerStats stats = other.GetComponent<PlayerStats>();
+        if (stats != null)
+        {
+            if (stats.currentEnergy >= stats.maxEnergy)
+            {
+                Debug.Log("Mana đã đầy, không hồi!");
+                return;
+            }
+
+            stats.HealEnergy(manaAmount);
+            Debug.Log($"Hồi {manaAmount} mana!");
+        }
 
         Destroy(gameObject);
     }

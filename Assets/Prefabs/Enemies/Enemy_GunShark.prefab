@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1295657495618023612}
   m_Layer: 6
   m_Name: Enemy_GunShark
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -172,11 +172,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   enemyName: GunShark
-  maxHP: 40
-  damage: 8
+  maxHP: 1
+  damage: 1
   moveSpeed: 2
   detectionRange: 7
-  attackRange: 1
+  attackRange: 2
   attackCooldown: 1
   coinPrefab: {fileID: 8132611214814634075, guid: bb53a11a8cd1276409ed851e24b1f9bc, type: 3}
   healthPotionPrefab: {fileID: 494698529002820156, guid: 9b67e2b5de9cb3d44b1e0224c28513a5, type: 3}

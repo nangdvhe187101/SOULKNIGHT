@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7010940620878208684}
   m_Layer: 6
   m_Name: GoblinGiant
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 2487423158171000213}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.006, y: -25.8112, z: 0}
+  m_LocalPosition: {x: -0.06, y: -25.82, z: 0}
   m_LocalScale: {x: 0.6523, y: 0.7392, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -156,8 +156,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.022413611, y: -0.29885578}
-  m_Size: {x: 2.4471185, y: 2.6114864}
+  m_Offset: {x: 0.08184706, y: -0.29177797}
+  m_Size: {x: 1.9819547, y: 2.625642}
   m_Direction: 0
 --- !u!114 &4512411288239247158
 MonoBehaviour:
@@ -172,11 +172,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   enemyName: GoblinGiant
-  maxHP: 60
-  damage: 12
+  maxHP: 1
+  damage: 1
   moveSpeed: 1.5
   detectionRange: 6
-  attackRange: 1
+  attackRange: 2
   attackCooldown: 1.5
   coinPrefab: {fileID: 8132611214814634075, guid: bb53a11a8cd1276409ed851e24b1f9bc, type: 3}
   healthPotionPrefab: {fileID: 494698529002820156, guid: 9b67e2b5de9cb3d44b1e0224c28513a5, type: 3}

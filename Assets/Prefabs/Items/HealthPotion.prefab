@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68a53853103bdaf4788bbc584bed5c03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPotion
-  healAmount: 20
+  healAmount: 1
 --- !u!95 &1435760014232757857
 Animator:
   serializedVersion: 7
