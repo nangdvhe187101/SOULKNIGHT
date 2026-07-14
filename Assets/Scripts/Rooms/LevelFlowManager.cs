@@ -4,30 +4,53 @@ using UnityEngine;
 [System.Serializable]
 public class ProgressionStep
 {
-    [Tooltip("Kéo RoomSpawner của phòng này vào đây")]
+    [Tooltip("RoomSpawner for this room.")]
     public RoomSpawner room;
 
-    [Tooltip("Các cửa chặn lối vào phòng này. Để trống nếu là phòng đầu tiên, luôn mở sẵn.")]
+    [Tooltip("Optional progression gates. Leave empty for Map2's open-start layout.")]
     public List<Door> gateDoors;
 }
 
 public class LevelFlowManager : MonoBehaviour
 {
-    [Header("Thứ tự phòng từ DỄ -> KHÓ")]
-    [Tooltip("Sắp xếp đúng thứ tự bạn muốn người chơi phải đi qua, từ trên xuống dưới")]
+    [Header("Room order")]
+    [Tooltip("Order used for logging/progression. Map2 keeps gates open at start.")]
     public List<ProgressionStep> progression;
 
+    [Header("Progression gates")]
+    [Tooltip("Off for the redesigned Map2: all gates start open, room doors lock only during combat.")]
+    public bool lockProgressionGatesOnStart = false;
+
     void Start()
+    {
+        if (lockProgressionGatesOnStart)
+        {
+            LockAllProgressionGates();
+        }
+
+        RegisterRoomClearEvents();
+
+        if (lockProgressionGatesOnStart && progression.Count > 0)
+        {
+            OpenGate(progression[0]);
+        }
+    }
+
+    void LockAllProgressionGates()
     {
         foreach (var step in progression)
         {
             if (step.gateDoors == null) continue;
+
             foreach (var door in step.gateDoors)
             {
-                if (door != null) door.LockDoor();
+                door?.LockDoor();
             }
         }
+    }
 
+    void RegisterRoomClearEvents()
+    {
         for (int i = 0; i < progression.Count; i++)
         {
             int nextIndex = i + 1;
@@ -37,29 +60,23 @@ public class LevelFlowManager : MonoBehaviour
 
             step.room.OnRoomClearedEvent += () =>
             {
-                if (nextIndex < progression.Count)
+                Debug.Log($"{step.room.name} cleared in progression.");
+
+                if (lockProgressionGatesOnStart && nextIndex < progression.Count)
                 {
                     OpenGate(progression[nextIndex]);
                 }
-                else
-                {
-                    Debug.Log("Đã dọn xong TẤT CẢ phòng theo thứ tự! Có thể mở cửa qua level tại đây.");
-                }
             };
-        }
-
-        if (progression.Count > 0)
-        {
-            OpenGate(progression[0]);
         }
     }
 
     void OpenGate(ProgressionStep step)
     {
         if (step.gateDoors == null) return;
+
         foreach (var door in step.gateDoors)
         {
-            if (door != null) door.UnlockDoor();
+            door?.UnlockDoor();
         }
     }
 }

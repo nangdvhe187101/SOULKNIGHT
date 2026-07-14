@@ -4,26 +4,26 @@ using UnityEngine;
 
 public class RoomSpawner : MonoBehaviour
 {
-    [Header("Cấu hình phòng")]
+    [Header("Room config")]
     public bool isBossRoom = false;
     public bool isCleared = false;
 
-    [Header("Quái trong phòng này")]
+    [Header("Enemies")]
     public List<GameObject> enemyPrefabs;
     public GameObject bossPrefab;
 
-    [Header("Số lượng")]
+    [Header("Counts")]
     public int totalEnemies = 30;
     public int maxAlive = 15;
 
-    [Header("Vùng spawn random trong phòng")]
+    [Header("Random spawn area")]
     public Vector2 roomSize = new Vector2(10f, 6f);
 
-    [Header("Cửa ra vào (khóa khi đang combat, mở khi dọn xong)")]
+    [Header("Doors locked during this room's combat")]
     public List<Door> doors;
 
-    [Header("Thời gian delay khóa cửa")]
-    public float lockDelay = 1f;
+    [Header("Door lock delay")]
+    public float lockDelay = 0.15f;
 
     public System.Action OnRoomClearedEvent;
 
@@ -34,6 +34,7 @@ public class RoomSpawner : MonoBehaviour
     public void StartSpawn()
     {
         if (hasSpawned || isCleared) return;
+
         hasSpawned = true;
         remainingEnemies = totalEnemies;
         StartCoroutine(LockDelay());
@@ -43,8 +44,11 @@ public class RoomSpawner : MonoBehaviour
     IEnumerator LockDelay()
     {
         yield return new WaitForSeconds(lockDelay);
+
         foreach (var door in doors)
+        {
             door?.LockDoor();
+        }
     }
 
     IEnumerator SpawnLoop()
@@ -54,6 +58,20 @@ public class RoomSpawner : MonoBehaviour
         if (isBossRoom && bossPrefab != null)
         {
             SpawnOne(bossPrefab, transform.position);
+
+            while (currentAlive > 0)
+            {
+                yield return new WaitForSeconds(0.5f);
+            }
+
+            OnRoomCleared();
+            yield break;
+        }
+
+        if (enemyPrefabs == null || enemyPrefabs.Count == 0)
+        {
+            Debug.LogWarning($"{gameObject.name} has no enemy prefabs. Marking room cleared.");
+            OnRoomCleared();
             yield break;
         }
 
@@ -87,25 +105,39 @@ public class RoomSpawner : MonoBehaviour
 
     void SpawnOne(GameObject prefab, Vector3 position)
     {
+        if (prefab == null) return;
+
         var enemy = Instantiate(prefab, position, Quaternion.identity);
         currentAlive++;
 
         var baseScript = enemy.GetComponent<EnemyBase>();
         if (baseScript != null)
-            baseScript.OnDiedCallback = () => OnEnemyDied();
+        {
+            baseScript.OnDiedCallback = OnEnemyDied;
+        }
     }
 
     void OnEnemyDied()
     {
         currentAlive--;
+
+        if (hasSpawned && remainingEnemies <= 0 && currentAlive <= 0)
+        {
+            OnRoomCleared();
+        }
     }
 
     void OnRoomCleared()
     {
+        if (isCleared) return;
+
         isCleared = true;
-        Debug.Log($"{gameObject.name} cleared! Mở cửa!");
+        Debug.Log($"{gameObject.name} cleared. Opening room doors.");
+
         foreach (var door in doors)
+        {
             door?.UnlockDoor();
+        }
 
         OnRoomClearedEvent?.Invoke();
     }
