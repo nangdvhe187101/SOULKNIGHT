@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9a9e77df5879f47a10b655012e9e0c, type: 3}
+  m_Name: PastorData
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: Pastor
+  characterIndex: 4
+  characterSprite: {fileID: -980796054, guid: ded431ff8b4936a4385af913d1f07a6b, type: 3}
+  hpValue: 5
+  shieldValue: 2
+  energyValue: 10
+  weaponIcon: {fileID: 7723841185653319288, guid: 42b759e22ca19654f973d6907446b18c, type: 3}
+  skillIcon: {fileID: 4349903727743707602, guid: 51b19bc784a495546ab69489f6fee550, type: 3}
+  skillName: Regeneration Pact
+  skillDescription: "H\xE3y l\u1EADp giao \u01B0\u1EDBc \u0111\u1EC3 ban cho t\u1EA5t
+    c\u1EA3 \u0111\u1ED3ng minh trong ph\u1EA1m vi giao \u01B0\u1EDBc m\u1ED9t h\xE0o
+    quang h\u1ED3i ph\u1EE5c. H\xE0o quang h\u1ED3i ph\u1EE5c li\xEAn t\u1EE5c ph\u1EE5c
+    h\u1ED3i m\xE1u, t\u1EA1m th\u1EDDi t\u0103ng gi\xE1p t\u1ED1i \u0111a l\xEAn
+    2 v\xE0 c\xF3 th\u1EC3 k\xE9o d\xE0i m\u1ED9t kho\u1EA3ng th\u1EDDi gian ngay
+    c\u1EA3 khi kh\xF4ng c\xF2n hi\u1EC7u l\u1EF1c c\u1EE7a giao \u01B0\u1EDBc.\r\nTrong
+    ch\u1EBF \u0111\u1ED9 nhi\u1EC1u ng\u01B0\u1EDDi ch\u01A1i, c\xE1c \u0111\u1ED3ng
+    minh \u0111\xE3 ng\xE3 xu\u1ED1ng c\xF3 th\u1EC3 t\u1EF1 \u0111\u1ED9ng h\u1ED3i
+    sinh trong ph\u1EA1m vi giao \u01B0\u1EDBc, nh\u01B0ng c\u1EA7n c\xF3 th\u1EDDi
+    gian h\u1ED3i chi\xEAu."
+  starRating: 3
+  defaultWeaponPrefab: {fileID: 0}
+  defaultWeaponSprite: {fileID: 0}
+  bulletPrefab: {fileID: 1069503227993183259, guid: ee8af6f62e8608547941a0af04f933cc, type: 3}
+  fireRate: 0.6
+  damage: 25
+  bulletSpeed: 9

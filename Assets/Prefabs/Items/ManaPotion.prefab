@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfe07d0737617a84d8a73fc5b727b62e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManaPotion
-  manaAmount: 20
+  manaAmount: 1
 --- !u!61 &5531568313182416767
 BoxCollider2D:
   m_ObjectHideFlags: 0

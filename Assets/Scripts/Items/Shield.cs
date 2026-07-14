@@ -2,14 +2,24 @@ using UnityEngine;
 
 public class Shield : MonoBehaviour
 {
-    [Header("Chỉ số khiên")]
-    public int shieldAmount = 20;
+    public int shieldAmount = 1;
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
 
-        Debug.Log($"Nhặt được khiên, +{shieldAmount} giáp (chưa gắn vào Player).");
+        PlayerStats stats = other.GetComponent<PlayerStats>();
+        if (stats != null)
+        {
+            if (stats.currentShield >= stats.maxShield)
+            {
+                Debug.Log("Giáp đã đầy, không hồi!");
+                return;
+            }
+
+            stats.HealShield(shieldAmount);
+            Debug.Log($"Hồi {shieldAmount} giáp!");
+        }
 
         Destroy(gameObject);
     }

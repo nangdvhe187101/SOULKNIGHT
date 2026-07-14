@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9a9e77df5879f47a10b655012e9e0c, type: 3}
+  m_Name: VampireData
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: Vampire
+  characterIndex: 5
+  characterSprite: {fileID: 2045240460, guid: fe012cb0ee23cc44fbbd5cea3b2faa93, type: 3}
+  hpValue: 7
+  shieldValue: 5
+  energyValue: 6
+  weaponIcon: {fileID: 21300000, guid: 81648a8c8e40d2749abf7c435b2957ea, type: 3}
+  skillIcon: {fileID: -1541513601985774774, guid: 9e2a25fc9fab91c47a1e283cd54f992f, type: 3}
+  skillName: Dodge
+  skillDescription: "L\u0103n ng\u01B0\u1EDDi v\u1EC1 ph\xEDa tr\u01B0\u1EDBc v\xE0
+    n\xE9 tr\xE1nh t\u1EA5t c\u1EA3 \u0111\u1EA1n c\u1EE7a k\u1EBB th\xF9."
+  starRating: 3
+  defaultWeaponPrefab: {fileID: 0}
+  defaultWeaponSprite: {fileID: 0}
+  bulletPrefab: {fileID: 6097262735590225193, guid: 956023ae579c85248945149284c236c2, type: 3}
+  fireRate: 0.12
+  damage: 8
+  bulletSpeed: 13

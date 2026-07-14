@@ -2,14 +2,25 @@ using UnityEngine;
 
 public class HealthPotion : MonoBehaviour
 {
-    [Header("Chỉ số bình máu")]
-    public int healAmount = 20;
+    public int healAmount = 1;
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
 
-        Debug.Log($"Nhặt được bình máu, hồi {healAmount} máu (chưa gắn vào Player).");
+        PlayerStats stats = other.GetComponent<PlayerStats>();
+        if (stats != null)
+        {
+            // Chỉ hồi nếu chưa đầy máu
+            if (stats.currentHp >= stats.maxHp)
+            {
+                Debug.Log("Máu đã đầy, không hồi!");
+                return;
+            }
+
+            stats.HealHP(healAmount);
+            Debug.Log($"Hồi {healAmount} máu!");
+        }
 
         Destroy(gameObject);
     }

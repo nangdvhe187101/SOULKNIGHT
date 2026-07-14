@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2998037484433197439}
   m_Layer: 0
   m_Name: Boss1
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -179,8 +179,15 @@ MonoBehaviour:
   attackRange: 3
   attackCooldown: 1
   coinPrefab: {fileID: 0}
-  minCoin: 1
-  maxCoin: 3
+  healthPotionPrefab: {fileID: 0}
+  manaPotionPrefab: {fileID: 0}
+  shieldPotionPrefab: {fileID: 0}
+  coinDropPercent: 50
+  healthDropPercent: 10
+  manaDropPercent: 10
+  shieldDropPercent: 5
+  minCoinDrop: 1
+  maxCoinDrop: 3
 --- !u!95 &2998037484433197439
 Animator:
   serializedVersion: 7

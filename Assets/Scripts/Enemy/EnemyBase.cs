@@ -15,10 +15,13 @@ public class EnemyBase : MonoBehaviour
     [Header("Rơi đồ khi chết")]
     [Tooltip("Prefab đồng xu")]
     public GameObject coinPrefab;
+
     [Tooltip("Prefab bình máu")]
     public GameObject healthPotionPrefab;
+
     [Tooltip("Prefab bình mana")]
     public GameObject manaPotionPrefab;
+
     [Tooltip("Prefab khiên")]
     public GameObject shieldPotionPrefab;
 
@@ -26,17 +29,21 @@ public class EnemyBase : MonoBehaviour
     [Range(0f, 100f)]
     [Tooltip("VD 50 = 50% cơ hội rơi Coin")]
     public float coinDropPercent = 50f;
+
     [Range(0f, 100f)]
     [Tooltip("VD 10 = 10% cơ hội rơi Bình máu")]
     public float healthDropPercent = 10f;
+
     [Range(0f, 100f)]
     [Tooltip("VD 10 = 10% cơ hội rơi Bình mana")]
     public float manaDropPercent = 10f;
+
     [Range(0f, 100f)]
     [Tooltip("VD 5 = 5% cơ hội rơi Khiên")]
     public float shieldDropPercent = 5f;
-    // Phần còn lại (100 - coin - health - mana - shield) tự động là không rơi gì, không cần chỉnh field riêng
 
+    // Phần còn lại (100 - coin - health - mana - shield)
+    // sẽ tự động là không rơi gì.
     public int minCoinDrop = 1;
     public int maxCoinDrop = 3;
 
@@ -63,19 +70,28 @@ public class EnemyBase : MonoBehaviour
 
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) player = p.transform;
-        Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Enemy"), LayerMask.NameToLayer("Player"));
+
+        Physics2D.IgnoreLayerCollision(
+            LayerMask.NameToLayer("Enemy"),
+            LayerMask.NameToLayer("Player"));
     }
 
     protected virtual void Update()
     {
         if (isDead) return;
+
         attackTimer -= Time.deltaTime;
     }
 
     public void TakeDamage(int dmg)
     {
         if (isDead) return;
+
         currentHP -= dmg;
+
+        if (DamagePopupManager.Instance != null)
+            DamagePopupManager.Instance.ShowDamage(dmg, transform.position);
+
         StartCoroutine(HitFlash());
 
         if (currentHP <= 0)
@@ -84,7 +100,8 @@ public class EnemyBase : MonoBehaviour
         }
         else
         {
-            if (hasHurtParam) anim.SetTrigger("Hurt");
+            if (hasHurtParam)
+                anim.SetTrigger("Hurt");
         }
     }
 
@@ -99,10 +116,15 @@ public class EnemyBase : MonoBehaviour
     {
         isDead = true;
 
-        if (hasDieParam) anim.SetTrigger("Die");
-        if (rb != null) rb.linearVelocity = Vector2.zero;
+        if (hasDieParam)
+            anim.SetTrigger("Die");
+
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
 
         OnDiedCallback?.Invoke();
+
+        // Random rơi đồ khi quái chết
         DropLoot();
 
         float destroyDelay = hasDieParam ? 1.2f : 0.1f;
@@ -112,22 +134,32 @@ public class EnemyBase : MonoBehaviour
     protected float DistanceToPlayer()
     {
         if (player == null) return 999f;
+
         return Vector2.Distance(transform.position, player.position);
     }
 
     protected void FlipTowardPlayer()
     {
         if (player == null || sr == null) return;
+
         sr.flipX = player.position.x > transform.position.x;
     }
 
     protected void DealDamageToPlayer()
     {
         if (player == null) return;
-        Debug.Log($"{enemyName} đánh player {damage} dmg");
+
+        // Tìm PlayerStats trên nhân vật
+        PlayerStats stats = player.GetComponent<PlayerStats>();
+        if (stats != null)
+        {
+            stats.TakeDamage(damage);
+            Debug.Log($"{enemyName} đánh player {damage} dmg");
+        }
     }
 
-    // Random rơi đồ theo % cụ thể: Coin / Bình máu / Bình mana / Không rơi gì (phần còn lại)
+    // Random rơi đồ theo % cụ thể:
+    // Coin / Bình máu / Bình mana / Khiên / Không rơi gì
     void DropLoot()
     {
         float roll = Random.Range(0f, 100f);
@@ -151,14 +183,17 @@ public class EnemyBase : MonoBehaviour
             if (shieldPotionPrefab != null)
                 Instantiate(shieldPotionPrefab, transform.position, Quaternion.identity);
         }
-        // else: rơi vào phần trăm còn lại -> không rơi gì cả, không cần code thêm
+        // else:
+        // Rơi vào phần trăm còn lại -> không rơi gì cả.
     }
 
+    // Sinh coin theo số lượng ngẫu nhiên
     void SpawnCoins()
     {
         if (coinPrefab == null) return;
 
         int amount = Random.Range(minCoinDrop, maxCoinDrop + 1);
+
         for (int i = 0; i < amount; i++)
         {
             Vector3 offset = new Vector3(
@@ -166,6 +201,7 @@ public class EnemyBase : MonoBehaviour
                 Random.Range(-0.5f, 0.5f),
                 0
             );
+
             Instantiate(coinPrefab, transform.position + offset, Quaternion.identity);
         }
     }
@@ -173,10 +209,13 @@ public class EnemyBase : MonoBehaviour
     protected bool HasParam(Animator a, string name, AnimatorControllerParameterType type)
     {
         if (a == null) return false;
+
         foreach (var p in a.parameters)
         {
-            if (p.name == name && p.type == type) return true;
+            if (p.name == name && p.type == type)
+                return true;
         }
+
         return false;
     }
 }

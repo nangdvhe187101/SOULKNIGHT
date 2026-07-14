@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9a9e77df5879f47a10b655012e9e0c, type: 3}
+  m_Name: KnightData
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: Knight
+  characterIndex: 0
+  characterSprite: {fileID: -7000040250200478423, guid: f720381641795ac40bcfc8d21c108389, type: 3}
+  hpValue: 50
+  shieldValue: 5
+  energyValue: 6
+  weaponIcon: {fileID: 21300000, guid: 3a61c6f8d12ab0648a61d20d4704eeb2, type: 3}
+  skillIcon: {fileID: 21300000, guid: db9bf602dbad2c24380ef911f8f7fe13, type: 3}
+  skillName: FireOnAllCylinders
+  skillDescription: "b\u1EAFn nhanh\n"
+  starRating: 4
+  defaultWeaponPrefab: {fileID: 0}
+  defaultWeaponSprite: {fileID: 0}
+  bulletPrefab: {fileID: 8971724457979921316, guid: c8691ccf008d1cd4f93ad5c754b13274, type: 3}
+  fireRate: 0.3
+  damage: 10
+  bulletSpeed: 10
