@@ -4158,9 +4158,11 @@ MonoBehaviour:
   isCleared: 0
   enemyPrefabs:
   - {fileID: 6040732487897072706, guid: e8f50e87040805f4f966a33e64ddd59e, type: 3}
+  - {fileID: 7100000000000000001, guid: 95f1d76db27f4b94a9849e2d8a7c6f10, type: 3}
+  - {fileID: 7200000000000000001, guid: 8be997c693c74ff0b897710e89d021ba, type: 3}
   bossPrefab: {fileID: 0}
-  totalEnemies: 40
-  maxAlive: 20
+  totalEnemies: 42
+  maxAlive: 18
   roomSize: {x: 19, y: 18}
   doors:
   - {fileID: 1235633494}
@@ -12826,7 +12828,7 @@ Transform:
   m_GameObject: {fileID: 225413242}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 44.9, y: -26.9, z: 0}
+  m_LocalPosition: {x: 1, y: -38.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20113,6 +20115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!1 &366128621
 GameObject:
   m_ObjectHideFlags: 0
@@ -22288,6 +22291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!61 &399996995
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -29792,13 +29796,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7075459, w: 0.70666754}
-  m_LocalPosition: {x: 26.910011, y: -21.888847, z: -10}
+  m_LocalRotation: {x: -0, y: -0, z: 0.0011626718, w: 0.99999934}
+  m_LocalPosition: {x: -0.2, y: -38.9, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90.071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.133}
 --- !u!1 &521338750
 GameObject:
   m_ObjectHideFlags: 0
@@ -36277,6 +36281,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!61 &608443403
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -40046,6 +40051,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!1 &677005857
 GameObject:
   m_ObjectHideFlags: 0
@@ -63518,6 +63524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!61 &1088935403
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -64250,6 +64257,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!61 &1109949418
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -67461,9 +67469,11 @@ MonoBehaviour:
   isCleared: 0
   enemyPrefabs:
   - {fileID: 8372655236018009941, guid: 8b55094948367de43a216ae1aa15f0f3, type: 3}
+  - {fileID: 7100000000000000001, guid: 95f1d76db27f4b94a9849e2d8a7c6f10, type: 3}
+  - {fileID: 7200000000000000001, guid: 8be997c693c74ff0b897710e89d021ba, type: 3}
   bossPrefab: {fileID: 5302288426052146961, guid: 6548a9836561c4b40bb32e8405162deb, type: 3}
-  totalEnemies: 1
-  maxAlive: 1
+  totalEnemies: 14
+  maxAlive: 7
   roomSize: {x: 17, y: 19}
   doors:
   - {fileID: 672113244}
@@ -70698,6 +70708,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!1 &1235847999
 GameObject:
   m_ObjectHideFlags: 0
@@ -79462,6 +79473,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!61 &1402497944
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -102334,6 +102346,7 @@ MonoBehaviour:
   - room: {fileID: 1170183734}
     gateDoors: []
   lockProgressionGatesOnStart: 0
+  autoStartRoomsByBounds: 1
 --- !u!4 &1828416787
 Transform:
   m_ObjectHideFlags: 0
@@ -115318,6 +115331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 627fe09b9e09abb4fbc16c5c61c96917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  hideWhenUnlocked: 0
 --- !u!1 &2059485470
 GameObject:
   m_ObjectHideFlags: 0

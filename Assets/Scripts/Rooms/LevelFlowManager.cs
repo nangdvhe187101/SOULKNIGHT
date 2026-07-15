@@ -21,8 +21,27 @@ public class LevelFlowManager : MonoBehaviour
     [Tooltip("Off for the redesigned Map2: all gates start open, room doors lock only during combat.")]
     public bool lockProgressionGatesOnStart = false;
 
+    [Header("Fallback room detection")]
+    [Tooltip("Starts rooms when the player is inside a room spawner's roomSize box, even if trigger colliders fail.")]
+    public bool autoStartRoomsByBounds = true;
+
+    private Transform player;
+    private bool warnedMissingPlayer;
+
     void Start()
     {
+        var playerObject = GameObject.FindGameObjectWithTag("Player");
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+        }
+        else
+        {
+            Debug.LogWarning("LevelFlowManager could not find a GameObject tagged Player at Start.");
+        }
+
+        Debug.Log($"LevelFlowManager ready. AutoStartByBounds={autoStartRoomsByBounds}, ProgressionRooms={progression.Count}");
+
         if (lockProgressionGatesOnStart)
         {
             LockAllProgressionGates();
@@ -33,6 +52,36 @@ public class LevelFlowManager : MonoBehaviour
         if (lockProgressionGatesOnStart && progression.Count > 0)
         {
             OpenGate(progression[0]);
+        }
+    }
+
+    void Update()
+    {
+        if (!autoStartRoomsByBounds) return;
+
+        if (player == null)
+        {
+            var playerObject = GameObject.FindGameObjectWithTag("Player");
+            if (playerObject == null)
+            {
+                if (!warnedMissingPlayer)
+                {
+                    Debug.LogWarning("LevelFlowManager still cannot find a GameObject tagged Player during Play.");
+                    warnedMissingPlayer = true;
+                }
+
+                return;
+            }
+
+            player = playerObject.transform;
+            warnedMissingPlayer = false;
+            Debug.Log($"LevelFlowManager found Player during Play at {player.position}.");
+        }
+
+        foreach (var step in progression)
+        {
+            if (step == null || step.room == null) continue;
+            step.room.TryStartIfPlayerInside(player.position);
         }
     }
 

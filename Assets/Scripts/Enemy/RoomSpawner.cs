@@ -30,6 +30,69 @@ public class RoomSpawner : MonoBehaviour
     private int remainingEnemies;
     private int currentAlive = 0;
     private bool hasSpawned = false;
+    private Transform player;
+    private bool warnedMissingPlayer;
+
+    void Start()
+    {
+        var playerObject = GameObject.FindGameObjectWithTag("Player");
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+        }
+
+        if (gameObject.name.Contains("Room_03") || gameObject.name.Contains("Room_04"))
+        {
+            Debug.Log($"{gameObject.name} ready. Pos={transform.position}, Size={roomSize}, Enemies={(enemyPrefabs == null ? 0 : enemyPrefabs.Count)}, Boss={(bossPrefab != null)}");
+        }
+    }
+
+    void Update()
+    {
+        if (hasSpawned || isCleared) return;
+
+        if (player == null)
+        {
+            var playerObject = GameObject.FindGameObjectWithTag("Player");
+            if (playerObject == null)
+            {
+                if (!warnedMissingPlayer && (gameObject.name.Contains("Room_03") || gameObject.name.Contains("Room_04")))
+                {
+                    Debug.LogWarning($"{gameObject.name} cannot auto-start because no GameObject is tagged Player.");
+                    warnedMissingPlayer = true;
+                }
+
+                return;
+            }
+
+            player = playerObject.transform;
+            warnedMissingPlayer = false;
+        }
+
+        TryStartIfPlayerInside(player.position);
+    }
+
+    public bool TryStartIfPlayerInside(Vector3 playerPosition)
+    {
+        if (hasSpawned || isCleared) return false;
+
+        Vector3 delta = playerPosition - transform.position;
+        bool playerInsideRoom =
+            Mathf.Abs(delta.x) <= roomSize.x * 0.5f &&
+            Mathf.Abs(delta.y) <= roomSize.y * 0.5f;
+
+        float fallbackRadius = Mathf.Max(roomSize.x, roomSize.y) * 0.75f;
+        bool playerNearRoom = delta.sqrMagnitude <= fallbackRadius * fallbackRadius;
+
+        if (playerInsideRoom || playerNearRoom)
+        {
+            Debug.Log($"{gameObject.name} auto-started. Delta={delta}, Size={roomSize}");
+            StartSpawn();
+            return true;
+        }
+
+        return false;
+    }
 
     public void StartSpawn()
     {
@@ -58,17 +121,10 @@ public class RoomSpawner : MonoBehaviour
         if (isBossRoom && bossPrefab != null)
         {
             SpawnOne(bossPrefab, transform.position);
-
-            while (currentAlive > 0)
-            {
-                yield return new WaitForSeconds(0.5f);
-            }
-
-            OnRoomCleared();
-            yield break;
+            remainingEnemies = enemyPrefabs != null && enemyPrefabs.Count > 0 ? totalEnemies : 0;
         }
 
-        if (enemyPrefabs == null || enemyPrefabs.Count == 0)
+        if ((enemyPrefabs == null || enemyPrefabs.Count == 0) && !isBossRoom)
         {
             Debug.LogWarning($"{gameObject.name} has no enemy prefabs. Marking room cleared.");
             OnRoomCleared();

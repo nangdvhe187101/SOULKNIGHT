@@ -65,7 +65,7 @@ public static class Map2PreparationTool
     [MenuItem("Tools/SOULKNIGHT/Configure Redesigned Map2")]
     public static void ConfigureRedesignedMap2()
     {
-        var manager = Object.FindFirstObjectByType<LevelFlowManager>();
+        var manager = Object.FindAnyObjectByType<LevelFlowManager>();
         var room1 = FindRoomSpawner("RoomSpawner_01", "Room_01_Bottom");
         var room2 = FindRoomSpawner("RoomSpawner_02", "Room_02_Left");
         var room3 = FindRoomSpawner("RoomSpawner_03", "Room_03_Center");
@@ -84,6 +84,7 @@ public static class Map2PreparationTool
         Undo.RecordObject(room4, "Configure Room 4");
 
         manager.lockProgressionGatesOnStart = false;
+        manager.autoStartRoomsByBounds = true;
         manager.progression = new List<ProgressionStep>
         {
             new ProgressionStep { room = room1, gateDoors = new List<Door>() },
@@ -94,8 +95,15 @@ public static class Map2PreparationTool
 
         ConfigureRoom(room1, "Room_01_Bottom", false, new Vector2(36f, 13f), 30, 15, "Door_01");
         ConfigureRoom(room2, "Room_02_Left", false, new Vector2(21f, 13f), 20, 10, "Door_02", "Door_03");
-        ConfigureRoom(room3, "Room_03_Center", false, new Vector2(19f, 18f), 40, 20, "Door_04", "Door_05", "Door_08");
-        ConfigureRoom(room4, "Room_04_Final", true, new Vector2(17f, 19f), 1, 1, "Door_06");
+        ConfigureRoom(room3, "Room_03_Center", false, new Vector2(19f, 18f), 42, 18, "Door_04", "Door_05", "Door_08");
+        ConfigureRoom(room4, "Room_04_Final", true, new Vector2(17f, 19f), 14, 7, "Door_06");
+        AddEnemyPrefabs(room3, "Skeleton", "Map2_KnightGuard", "Map2_SlimeSoup");
+        AddEnemyPrefabs(room4, "Bat", "Map2_KnightGuard", "Map2_SlimeSoup");
+        ConfigureTrigger("RoomTrigger_04", "Trigger_01_Bottom", room1);
+        ConfigureTrigger("RoomTrigger_03", "Trigger_02_Left", room2);
+        ConfigureTrigger("RoomTrigger_02", "Trigger_03_Center", room3);
+        ConfigureTrigger("RoomTrigger_01", "Trigger_04_Final", room4);
+        KeepAllDoorsVisibleWhenOpen();
 
         CleanupLevelFlowManager();
 
@@ -158,7 +166,7 @@ public static class Map2PreparationTool
 
     private static void OrganizeSpawners(Transform group)
     {
-        var spawners = Object.FindObjectsByType<RoomSpawner>(FindObjectsSortMode.None)
+        var spawners = Object.FindObjectsByType<RoomSpawner>()
             .OrderBy(s => s.transform.position.y)
             .ThenBy(s => s.transform.position.x)
             .ToList();
@@ -181,7 +189,7 @@ public static class Map2PreparationTool
 
     private static void OrganizeTriggers(Transform group)
     {
-        var triggers = Object.FindObjectsByType<RoomTrigger>(FindObjectsSortMode.None)
+        var triggers = Object.FindObjectsByType<RoomTrigger>()
             .OrderBy(t => t.transform.position.y)
             .ThenBy(t => t.transform.position.x)
             .ToList();
@@ -203,7 +211,7 @@ public static class Map2PreparationTool
 
     private static void OrganizeDoors(Transform group)
     {
-        var doors = Object.FindObjectsByType<Door>(FindObjectsSortMode.None)
+        var doors = Object.FindObjectsByType<Door>()
             .OrderBy(d => d.transform.position.y)
             .ThenBy(d => d.transform.position.x)
             .ToList();
@@ -219,7 +227,7 @@ public static class Map2PreparationTool
 
     private static void CleanupLevelFlowManager()
     {
-        var manager = Object.FindFirstObjectByType<LevelFlowManager>();
+        var manager = Object.FindAnyObjectByType<LevelFlowManager>();
         if (manager == null) return;
 
         Undo.RecordObject(manager, "Cleanup LevelFlowManager");
@@ -258,6 +266,52 @@ public static class Map2PreparationTool
                 room.doors.Add(door);
             }
         }
+    }
+
+    private static void KeepAllDoorsVisibleWhenOpen()
+    {
+        foreach (var door in Object.FindObjectsByType<Door>())
+        {
+            Undo.RecordObject(door, "Keep Door Visible When Open");
+            door.hideWhenUnlocked = false;
+            EditorUtility.SetDirty(door);
+        }
+    }
+
+    private static void AddEnemyPrefabs(RoomSpawner room, params string[] prefabNames)
+    {
+        if (room.enemyPrefabs == null)
+        {
+            room.enemyPrefabs = new List<GameObject>();
+        }
+
+        foreach (var prefabName in prefabNames)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Enemies/{prefabName}.prefab");
+            if (prefab != null && !room.enemyPrefabs.Contains(prefab))
+            {
+                room.enemyPrefabs.Add(prefab);
+            }
+        }
+    }
+
+    private static void ConfigureTrigger(string currentName, string newName, RoomSpawner room)
+    {
+        var trigger = FindComponentByName<RoomTrigger>(currentName) ?? FindComponentByName<RoomTrigger>(newName);
+        if (trigger == null) return;
+
+        Undo.RecordObject(trigger, "Configure Room Trigger");
+        Undo.RecordObject(trigger.gameObject, "Rename Room Trigger");
+        trigger.gameObject.name = newName;
+        trigger.spawner = room;
+
+        var box = trigger.GetComponent<BoxCollider2D>();
+        if (box != null)
+        {
+            box.isTrigger = true;
+        }
+
+        EditorUtility.SetDirty(trigger);
     }
 
     private static T FindComponentByName<T>(string objectName) where T : Component
