@@ -28,11 +28,10 @@ public class CharacterData : ScriptableObject
     public GameObject defaultWeaponPrefab;
     public Sprite defaultWeaponSprite;
 
-    // ── THÊM PHẦN NÀY ──────────────────────────
     [Header("Bắn đạn")]
-    public GameObject bulletPrefab;          // prefab đạn (để trống = dùng đạn mặc định)
-    public float fireRate = 0.3f;         // giây giữa 2 phát (nhỏ = bắn nhanh)
-    public int damage = 10;           // sát thương mỗi viên
-    public float bulletSpeed = 10f;          // tốc độ đạn
-    // ───────────────────────────────────────────
+    public GameObject bulletPrefab;         
+    public float fireRate = 0.3f;         
+    public int damage = 10;          
+    public float bulletSpeed = 10f;       
+    
 }

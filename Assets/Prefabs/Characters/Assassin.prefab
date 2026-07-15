@@ -144,24 +144,17 @@ MonoBehaviour:
   characterData: {fileID: 11400000, guid: b8a623084637e0e42b0674e445469616, type: 2}
   weaponSlot1: {fileID: 3236309822796887675}
   weaponSlot2: {fileID: 6496495409455251855}
+  weaponSpriteRenderer1: {fileID: 1080494355943698896}
+  weaponSpriteRenderer2: {fileID: 4957793478830443958}
+  firePoint1: {fileID: 5906131146084759843}
+  firePoint2: {fileID: 6389372378279901325}
   availableWeapons:
   - {fileID: 11400000, guid: d2d58618b02d76c47b1d2509531119a8, type: 2}
   - {fileID: 11400000, guid: b51b4537a01827b4ba6cda678c65f14a, type: 2}
   - {fileID: 11400000, guid: ca5a2ec46f3d9534da6af792544e62ea, type: 2}
   - {fileID: 11400000, guid: 2922ec7ca13cc8d419bc17210933e310, type: 2}
   - {fileID: 11400000, guid: a4feec71982a86f43a56dfd22ff475f8, type: 2}
-  bulletPrefab1: {fileID: 850639798315597638, guid: d53f1fdce3f1a2d469db318e4dd8f15d, type: 3}
-  firePoint1: {fileID: 5906131146084759843}
-  fireRate1: 0.3
-  bulletSpeed1: 15
-  damage1: 10
-  weaponSpriteRenderer1: {fileID: 1080494355943698896}
-  bulletPrefab2: {fileID: 8971724457979921316, guid: c8691ccf008d1cd4f93ad5c754b13274, type: 3}
-  firePoint2: {fileID: 6389372378279901325}
-  fireRate2: 0.3
-  bulletSpeed2: 15
-  damage2: 15
-  weaponSpriteRenderer2: {fileID: 4957793478830443958}
+  hudBar: {fileID: 0}
   cameraShake: {fileID: 0}
   shakeAmount: 0.1
   shakeDuration: 0.1
@@ -396,6 +389,7 @@ GameObject:
   - component: {fileID: 5038463849588792701}
   - component: {fileID: 5500075969935725102}
   - component: {fileID: 1262085782331135634}
+  - component: {fileID: -5394940605802268953}
   m_Layer: 0
   m_Name: Assassin
   m_TagString: Player
@@ -513,8 +507,8 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_LinearDamping: 10
+  m_AngularDamping: 10
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -611,9 +605,28 @@ MonoBehaviour:
   maxHp: 0
   maxShield: 0
   maxEnergy: 0
+  currentHp: 0
+  currentShield: 0
+  currentEnergy: 0
   sliderHp: {fileID: 0}
   sliderShield: {fileID: 0}
   sliderEnergy: {fileID: 0}
   hpText: {fileID: 0}
   shieldText: {fileID: 0}
   energyText: {fileID: 0}
+--- !u!114 &-5394940605802268953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7491789118786939938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a9ebf291cfaef439fb65dae31893d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PotionUseController
+  playerStats: {fileID: 1262085782331135634}
+  hpHealPerUse: 2
+  manaHealPerUse: 2
+  shieldHealPerUse: 2

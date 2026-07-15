@@ -19,6 +19,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 8971724457979921316, guid: c8691ccf008d1cd4f93ad5c754b13274, type: 3}
   fireRate: 0.05
   bulletSpeed: 25
-  damage: 10
+  damage: 100
   itemType: 0
-  value: 10
+  value: 100

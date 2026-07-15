@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: cee723e58680d534b812a0cc0cddf416
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4135849859658556863
+    second: Tarkusfullattack_0
+  - first:
+      213: -6513962115876576522
+    second: Tarkusfullattack_1
+  - first:
+      213: -3194329116742995536
+    second: Tarkusfullattack_2
+  - first:
+      213: -768925906474395822
+    second: Tarkusfullattack_3
+  - first:
+      213: -5298085941498082514
+    second: Tarkusfullattack_4
+  - first:
+      213: -557661075508972981
+    second: Tarkusfullattack_5
+  - first:
+      213: 2802321617379817420
+    second: Tarkusfullattack_6
+  - first:
+      213: -1416412557888644284
+    second: Tarkusfullattack_7
+  - first:
+      213: -2296400291515386421
+    second: Tarkusfullattack_8
+  - first:
+      213: 3325003200902946567
+    second: Tarkusfullattack_9
+  - first:
+      213: -8068091735969703880
+    second: Tarkusfullattack_10
+  - first:
+      213: -6594953872078107111
+    second: Tarkusfullattack_11
+  - first:
+      213: 2888661411842786839
+    second: Tarkusfullattack_12
+  - first:
+      213: 6241050079391179899
+    second: Tarkusfullattack_13
+  - first:
+      213: -6680504381128585307
+    second: Tarkusfullattack_14
+  - first:
+      213: -645166837599514760
+    second: Tarkusfullattack_15
+  - first:
+      213: -6023502105790693358
+    second: Tarkusfullattack_16
+  - first:
+      213: -2287487976189406694
+    second: Tarkusfullattack_17
+  - first:
+      213: 648866145093925427
+    second: Tarkusfullattack_18
+  - first:
+      213: -6293794346885252548
+    second: Tarkusfullattack_19
+  - first:
+      213: -950913412310631629
+    second: Tarkusfullattack_20
+  - first:
+      213: -4020629990169215081
+    second: Tarkusfullattack_21
+  - first:
+      213: 7588314498908553159
+    second: Tarkusfullattack_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tarkusfullattack_0
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 51
+        width: 148
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ad3be17728a96c0800000000000000
+      internalID: -4135849859658556863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_1
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 45
+        width: 248
+        height: 216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f223d2d7f1c995a0800000000000000
+      internalID: -6513962115876576522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_2
+      rect:
+        serializedVersion: 2
+        x: 1987
+        y: 49
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1b8d4b7967ba3d0800000000000000
+      internalID: -3194329116742995536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_3
+      rect:
+        serializedVersion: 2
+        x: 2787
+        y: 49
+        width: 210
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2579ff546f93455f0800000000000000
+      internalID: -768925906474395822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_4
+      rect:
+        serializedVersion: 2
+        x: 3587
+        y: 49
+        width: 210
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2b048b18ea6976b0800000000000000
+      internalID: -5298085941498082514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_5
+      rect:
+        serializedVersion: 2
+        x: 4321
+        y: 49
+        width: 188
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42b939d43ac248f0800000000000000
+      internalID: -557661075508972981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_6
+      rect:
+        serializedVersion: 2
+        x: 5103
+        y: 49
+        width: 198
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc77256e9a8d3e620800000000000000
+      internalID: 2802321617379817420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_7
+      rect:
+        serializedVersion: 2
+        x: 5903
+        y: 49
+        width: 198
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b15a77844e75ce0800000000000000
+      internalID: -1416412557888644284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_8
+      rect:
+        serializedVersion: 2
+        x: 6721
+        y: 49
+        width: 188
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc53f1a0a1c8120e0800000000000000
+      internalID: -2296400291515386421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_9
+      rect:
+        serializedVersion: 2
+        x: 7507
+        y: 49
+        width: 402
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70f5bda6bc8c42e20800000000000000
+      internalID: 3325003200902946567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_10
+      rect:
+        serializedVersion: 2
+        x: 8307
+        y: 49
+        width: 328
+        height: 282
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838d24e0051680090800000000000000
+      internalID: -8068091735969703880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_11
+      rect:
+        serializedVersion: 2
+        x: 8565
+        y: 61
+        width: 160
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e82b815640a74a0800000000000000
+      internalID: -6594953872078107111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_12
+      rect:
+        serializedVersion: 2
+        x: 9107
+        y: 49
+        width: 258
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7168441df36961820800000000000000
+      internalID: 2888661411842786839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_13
+      rect:
+        serializedVersion: 2
+        x: 9463
+        y: 51
+        width: 134
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74e88f0bf9ac9650800000000000000
+      internalID: 6241050079391179899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_14
+      rect:
+        serializedVersion: 2
+        x: 9907
+        y: 49
+        width: 202
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5afc36209a41a43a0800000000000000
+      internalID: -6680504381128585307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_15
+      rect:
+        serializedVersion: 2
+        x: 10695
+        y: 49
+        width: 214
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87fc400fd28eb07f0800000000000000
+      internalID: -645166837599514760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_16
+      rect:
+        serializedVersion: 2
+        x: 11487
+        y: 49
+        width: 222
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2104788afb8386ca0800000000000000
+      internalID: -6023502105790693358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_17
+      rect:
+        serializedVersion: 2
+        x: 12309
+        y: 48
+        width: 418
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a12d0472ec53140e0800000000000000
+      internalID: -2287487976189406694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_18
+      rect:
+        serializedVersion: 2
+        x: 13109
+        y: 48
+        width: 206
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ab915325c310900800000000000000
+      internalID: 648866145093925427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_19
+      rect:
+        serializedVersion: 2
+        x: 13357
+        y: 80
+        width: 200
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3afa803363f7a8a0800000000000000
+      internalID: -6293794346885252548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_20
+      rect:
+        serializedVersion: 2
+        x: 13909
+        y: 48
+        width: 198
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33bf1172a4dadc2f0800000000000000
+      internalID: -950913412310631629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_21
+      rect:
+        serializedVersion: 2
+        x: 14715
+        y: 48
+        width: 194
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f7eae735ad338c0800000000000000
+      internalID: -4020629990169215081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusfullattack_22
+      rect:
+        serializedVersion: 2
+        x: 15593
+        y: 48
+        width: 120
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cff36705db1f4960800000000000000
+      internalID: 7588314498908553159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tarkusfullattack_0: -4135849859658556863
+      Tarkusfullattack_1: -6513962115876576522
+      Tarkusfullattack_10: -8068091735969703880
+      Tarkusfullattack_11: -6594953872078107111
+      Tarkusfullattack_12: 2888661411842786839
+      Tarkusfullattack_13: 6241050079391179899
+      Tarkusfullattack_14: -6680504381128585307
+      Tarkusfullattack_15: -645166837599514760
+      Tarkusfullattack_16: -6023502105790693358
+      Tarkusfullattack_17: -2287487976189406694
+      Tarkusfullattack_18: 648866145093925427
+      Tarkusfullattack_19: -6293794346885252548
+      Tarkusfullattack_2: -3194329116742995536
+      Tarkusfullattack_20: -950913412310631629
+      Tarkusfullattack_21: -4020629990169215081
+      Tarkusfullattack_22: 7588314498908553159
+      Tarkusfullattack_3: -768925906474395822
+      Tarkusfullattack_4: -5298085941498082514
+      Tarkusfullattack_5: -557661075508972981
+      Tarkusfullattack_6: 2802321617379817420
+      Tarkusfullattack_7: -1416412557888644284
+      Tarkusfullattack_8: -2296400291515386421
+      Tarkusfullattack_9: 3325003200902946567
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

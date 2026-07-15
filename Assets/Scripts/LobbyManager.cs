@@ -56,18 +56,14 @@ public class LobbyManager : MonoBehaviour
 
     void Start()
     {
-        // Gán LobbyManager vào tất cả nhân vật
         foreach (var c in allCharacters)
             c.lobbyManager = this;
 
-        // Ẩn panel lúc đầu
         panelSelectPlayer.SetActive(false);
     }
 
-    // Gọi khi click vào nhân vật
     public void OnCharacterClicked(CharacterSelector character)
     {
-        // Tìm index của nhân vật được click
         for (int i = 0; i < allCharacters.Length; i++)
         {
             if (allCharacters[i] == character)
@@ -79,13 +75,11 @@ public class LobbyManager : MonoBehaviour
         SelectCharacter(character);
     }
 
-    // Nút BẮT ĐẦU
     public void OnStartButtonClicked()
     {
         if (selectedCharacter == null) return;
         CharacterData d = selectedCharacter.data;
 
-        // Lưu thông tin nhân vật
         PlayerPrefs.SetInt("SelectedCharacterIndex", d.characterIndex);
         PlayerPrefs.SetString("SelectedCharacterName", d.characterName);
         PlayerPrefs.SetInt("SelectedCharacterHp", d.hpValue);
@@ -93,18 +87,15 @@ public class LobbyManager : MonoBehaviour
         PlayerPrefs.SetInt("SelectedCharacterEnergy", d.energyValue);
         PlayerPrefs.Save();
 
-        // Chuyển sang GameScene
         SceneManager.LoadScene("SampleScene");
     }
 
-    // Nút BACK
     public void OnBackButtonClicked()
     {
         selectedCharacter = null;
         ZoomTo(null, defaultZoomSize);
         panelSelectPlayer.SetActive(false);
 
-        // Hiện lại nút shop
         if (shopButton != null)
             shopButton.SetActive(true);
     }
@@ -132,7 +123,6 @@ public class LobbyManager : MonoBehaviour
             yield return null;
         }
     }
-    // Nút mũi tên PHẢI
     public void OnNextCharacter()
     {
         currentIndex++;
@@ -140,16 +130,14 @@ public class LobbyManager : MonoBehaviour
         SelectCharacter(allCharacters[currentIndex]);
     }
 
-    // Nút mũi tên TRÁI
     public void OnPrevCharacter()
     {
         currentIndex--;
         if (currentIndex < 0)
-            currentIndex = allCharacters.Length - 1; // quay về cuối
+            currentIndex = allCharacters.Length - 1; 
         SelectCharacter(allCharacters[currentIndex]);
     }
 
-    // Hàm chọn nhân vật chung (dùng cho cả click trực tiếp lẫn mũi tên)
     void SelectCharacter(CharacterSelector character)
     {
         selectedCharacter = character;

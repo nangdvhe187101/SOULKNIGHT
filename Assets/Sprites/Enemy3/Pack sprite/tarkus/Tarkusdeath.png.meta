@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 3ea9a33c4545d0341879a0e802dce9ac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6481846715838244288
+    second: Tarkusdeath_0
+  - first:
+      213: 5377144586263093001
+    second: Tarkusdeath_1
+  - first:
+      213: -8106093311930152424
+    second: Tarkusdeath_2
+  - first:
+      213: -5140963073755517461
+    second: Tarkusdeath_3
+  - first:
+      213: 2172052481308412543
+    second: Tarkusdeath_4
+  - first:
+      213: -6143948137407850775
+    second: Tarkusdeath_5
+  - first:
+      213: -4602982298448003900
+    second: Tarkusdeath_6
+  - first:
+      213: -882194003886767821
+    second: Tarkusdeath_7
+  - first:
+      213: 8817030986388557328
+    second: Tarkusdeath_8
+  - first:
+      213: 6865617233704648576
+    second: Tarkusdeath_9
+  - first:
+      213: 5301712789619179111
+    second: Tarkusdeath_10
+  - first:
+      213: -4898582774260363953
+    second: Tarkusdeath_11
+  - first:
+      213: 2706923184657365054
+    second: Tarkusdeath_12
+  - first:
+      213: 5927083357463422482
+    second: Tarkusdeath_13
+  - first:
+      213: 2400317031277272156
+    second: Tarkusdeath_14
+  - first:
+      213: -1303351177413788010
+    second: Tarkusdeath_15
+  - first:
+      213: -5896622744542816236
+    second: Tarkusdeath_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tarkusdeath_0
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 47
+        width: 146
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04adde511cadb06a0800000000000000
+      internalID: -6481846715838244288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_1
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 47
+        width: 130
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f502a03847f9a40800000000000000
+      internalID: 5377144586263093001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_2
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 47
+        width: 86
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81acb3aa41f518f80800000000000000
+      internalID: -8106093311930152424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_3
+      rect:
+        serializedVersion: 2
+        x: 2717
+        y: 45
+        width: 124
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bede6698251a7a8b0800000000000000
+      internalID: -5140963073755517461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_4
+      rect:
+        serializedVersion: 2
+        x: 3505
+        y: 43
+        width: 186
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ac4e5493ea42e10800000000000000
+      internalID: 2172052481308412543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_5
+      rect:
+        serializedVersion: 2
+        x: 4247
+        y: 41
+        width: 286
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6d16798bf4cbaa0800000000000000
+      internalID: -6143948137407850775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_6
+      rect:
+        serializedVersion: 2
+        x: 5023
+        y: 43
+        width: 352
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc7899bcfbee10c0800000000000000
+      internalID: -4602982298448003900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_7
+      rect:
+        serializedVersion: 2
+        x: 5815
+        y: 41
+        width: 356
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331895f3a31d1c3f0800000000000000
+      internalID: -882194003886767821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_8
+      rect:
+        serializedVersion: 2
+        x: 6615
+        y: 43
+        width: 356
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e4d4da7f26c5a70800000000000000
+      internalID: 8817030986388557328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_9
+      rect:
+        serializedVersion: 2
+        x: 7415
+        y: 41
+        width: 356
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ff3ca9f72974f50800000000000000
+      internalID: 6865617233704648576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_10
+      rect:
+        serializedVersion: 2
+        x: 8215
+        y: 37
+        width: 356
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e756641b7739940800000000000000
+      internalID: 5301712789619179111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_11
+      rect:
+        serializedVersion: 2
+        x: 9015
+        y: 37
+        width: 356
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d0d5dabecb40cb0800000000000000
+      internalID: -4898582774260363953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_12
+      rect:
+        serializedVersion: 2
+        x: 9815
+        y: 37
+        width: 356
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3875c76b4ce09520800000000000000
+      internalID: 2706923184657365054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_13
+      rect:
+        serializedVersion: 2
+        x: 10615
+        y: 35
+        width: 356
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216acbb19ea314250800000000000000
+      internalID: 5927083357463422482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_14
+      rect:
+        serializedVersion: 2
+        x: 11415
+        y: 31
+        width: 356
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c1a9d5f93af4120800000000000000
+      internalID: 2400317031277272156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_15
+      rect:
+        serializedVersion: 2
+        x: 12215
+        y: 27
+        width: 356
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ef9a4720199ede0800000000000000
+      internalID: -1303351177413788010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tarkusdeath_16
+      rect:
+        serializedVersion: 2
+        x: 13015
+        y: 25
+        width: 356
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41859010bdcfa2ea0800000000000000
+      internalID: -5896622744542816236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tarkusdeath_0: -6481846715838244288
+      Tarkusdeath_1: 5377144586263093001
+      Tarkusdeath_10: 5301712789619179111
+      Tarkusdeath_11: -4898582774260363953
+      Tarkusdeath_12: 2706923184657365054
+      Tarkusdeath_13: 5927083357463422482
+      Tarkusdeath_14: 2400317031277272156
+      Tarkusdeath_15: -1303351177413788010
+      Tarkusdeath_16: -5896622744542816236
+      Tarkusdeath_2: -8106093311930152424
+      Tarkusdeath_3: -5140963073755517461
+      Tarkusdeath_4: 2172052481308412543
+      Tarkusdeath_5: -6143948137407850775
+      Tarkusdeath_6: -4602982298448003900
+      Tarkusdeath_7: -882194003886767821
+      Tarkusdeath_8: 8817030986388557328
+      Tarkusdeath_9: 6865617233704648576
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

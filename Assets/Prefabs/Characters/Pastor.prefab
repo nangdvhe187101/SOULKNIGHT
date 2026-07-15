@@ -123,6 +123,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ca5a2ec46f3d9534da6af792544e62ea, type: 2}
   - {fileID: 11400000, guid: 2922ec7ca13cc8d419bc17210933e310, type: 2}
   - {fileID: 11400000, guid: a4feec71982a86f43a56dfd22ff475f8, type: 2}
+  hudBar: {fileID: 0}
   cameraShake: {fileID: 0}
   shakeAmount: 0.1
   shakeDuration: 0.1
@@ -206,6 +207,7 @@ GameObject:
   - component: {fileID: 7157616647176727008}
   - component: {fileID: 7809093235010056399}
   - component: {fileID: 597578778933024159}
+  - component: {fileID: 7191652328657277068}
   m_Layer: 0
   m_Name: Pastor
   m_TagString: Player
@@ -323,8 +325,8 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_LinearDamping: 10
+  m_AngularDamping: 10
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -421,12 +423,31 @@ MonoBehaviour:
   maxHp: 0
   maxShield: 0
   maxEnergy: 0
+  currentHp: 0
+  currentShield: 0
+  currentEnergy: 0
   sliderHp: {fileID: 0}
   sliderShield: {fileID: 0}
   sliderEnergy: {fileID: 0}
   hpText: {fileID: 0}
   shieldText: {fileID: 0}
   energyText: {fileID: 0}
+--- !u!114 &7191652328657277068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6178522336822213752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a9ebf291cfaef439fb65dae31893d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PotionUseController
+  playerStats: {fileID: 597578778933024159}
+  hpHealPerUse: 2
+  manaHealPerUse: 2
+  shieldHealPerUse: 2
 --- !u!1 &8609405119965467125
 GameObject:
   m_ObjectHideFlags: 0
