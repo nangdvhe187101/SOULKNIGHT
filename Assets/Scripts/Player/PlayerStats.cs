@@ -9,7 +9,6 @@ public class PlayerStats : MonoBehaviour
     public int maxShield;
     public int maxEnergy;
 
-    // ← đổi private thành public
     public int currentHp;
     public int currentShield;
     public int currentEnergy;
@@ -104,36 +103,32 @@ public class PlayerStats : MonoBehaviour
         if (energyText != null) energyText.text = $"{currentEnergy}/{maxEnergy}";
     }
 
-    // ── THÊM 3 HÀM HEAL ────────────────────────────
+    
+    void Die()
+    {
+        Debug.Log("Nhân vật đã chết!");
+        if (GameManager.Instance != null)
+            GameManager.Instance.ShowGameOver();
+    }
+
     public void HealHP(int amount)
     {
-        if (currentHp >= maxHp) return;
-        currentHp = Mathf.Min(currentHp + amount, maxHp);
+        currentHp = Mathf.Clamp(currentHp + amount, 0, maxHp);
         if (sliderHp != null) sliderHp.value = currentHp;
         if (hpText != null) hpText.text = $"{currentHp}/{maxHp}";
     }
 
     public void HealEnergy(int amount)
     {
-        if (currentEnergy >= maxEnergy) return;
-        currentEnergy = Mathf.Min(currentEnergy + amount, maxEnergy);
+        currentEnergy = Mathf.Clamp(currentEnergy + amount, 0, maxEnergy);
         if (sliderEnergy != null) sliderEnergy.value = currentEnergy;
         if (energyText != null) energyText.text = $"{currentEnergy}/{maxEnergy}";
     }
 
     public void HealShield(int amount)
     {
-        if (currentShield >= maxShield) return;
-        currentShield = Mathf.Min(currentShield + amount, maxShield);
+        currentShield = Mathf.Clamp(currentShield + amount, 0, maxShield);
         if (sliderShield != null) sliderShield.value = currentShield;
         if (shieldText != null) shieldText.text = $"{currentShield}/{maxShield}";
-    }
-    // ───────────────────────────────────────────────
-
-    void Die()
-    {
-        Debug.Log("Nhân vật đã chết!");
-        if (GameManager.Instance != null)
-            GameManager.Instance.ShowGameOver();
     }
 }

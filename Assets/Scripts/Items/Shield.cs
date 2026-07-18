@@ -8,19 +8,10 @@ public class Shield : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        PlayerStats stats = other.GetComponent<PlayerStats>();
-        if (stats != null)
-        {
-            if (stats.currentShield >= stats.maxShield)
-            {
-                Debug.Log("Giáp đã đầy, không hồi!");
-                return;
-            }
+        if (PotionInventory.Instance != null)
+            PotionInventory.Instance.AddShield(shieldAmount);
 
-            stats.HealShield(shieldAmount);
-            Debug.Log($"Hồi {shieldAmount} giáp!");
-        }
-
+        Debug.Log($"Nhặt {shieldAmount} giáp, cộng vào kho!");
         Destroy(gameObject);
     }
 }

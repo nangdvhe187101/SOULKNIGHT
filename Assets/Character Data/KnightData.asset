@@ -15,7 +15,7 @@ MonoBehaviour:
   characterName: Knight
   characterIndex: 0
   characterSprite: {fileID: -7000040250200478423, guid: f720381641795ac40bcfc8d21c108389, type: 3}
-  hpValue: 50
+  hpValue: 5000
   shieldValue: 5
   energyValue: 6
   weaponIcon: {fileID: 21300000, guid: 3a61c6f8d12ab0648a61d20d4704eeb2, type: 3}

@@ -30,8 +30,8 @@ Transform:
   m_GameObject: {fileID: 8372655236018009941}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.4815, y: 17.7091, z: 0}
-  m_LocalScale: {x: 2.14209, y: 3.4885464, z: 1}
+  m_LocalPosition: {x: 25.6826, y: 17.4445, z: 0}
+  m_LocalScale: {x: 3.25919, y: 6.4283442, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -172,8 +172,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   enemyName: Bat
-  maxHP: 120
-  damage: 18
+  maxHP: 10
+  damage: 1
   moveSpeed: 2.5
   detectionRange: 6
   attackRange: 3

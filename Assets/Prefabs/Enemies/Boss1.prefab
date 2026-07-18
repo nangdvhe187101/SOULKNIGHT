@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   enemyName: Boss1
   maxHP: 500
-  damage: 30
+  damage: 1
   moveSpeed: 4
   detectionRange: 10
   attackRange: 3
