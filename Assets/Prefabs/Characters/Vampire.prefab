@@ -78,7 +78,7 @@ GameObject:
   - component: {fileID: 1635498518054180438}
   - component: {fileID: 8105097582343136079}
   - component: {fileID: 5098898339424260225}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Vampire
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -293,6 +293,9 @@ MonoBehaviour:
   maxHp: 0
   maxShield: 0
   maxEnergy: 0
+  currentHp: 0
+  currentShield: 0
+  currentEnergy: 0
   sliderHp: {fileID: 0}
   sliderShield: {fileID: 0}
   sliderEnergy: {fileID: 0}

@@ -9,11 +9,6 @@ public class Bullet : MonoBehaviour
 
     void Start()
     {
-        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "SampleScene")
-        {
-            Destroy(gameObject);
-            return;
-        }
         Destroy(gameObject, lifetime);
     }
 

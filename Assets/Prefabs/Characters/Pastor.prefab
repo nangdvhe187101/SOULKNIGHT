@@ -206,7 +206,7 @@ GameObject:
   - component: {fileID: 7157616647176727008}
   - component: {fileID: 7809093235010056399}
   - component: {fileID: 597578778933024159}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Pastor
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -421,6 +421,9 @@ MonoBehaviour:
   maxHp: 0
   maxShield: 0
   maxEnergy: 0
+  currentHp: 0
+  currentShield: 0
+  currentEnergy: 0
   sliderHp: {fileID: 0}
   sliderShield: {fileID: 0}
   sliderEnergy: {fileID: 0}

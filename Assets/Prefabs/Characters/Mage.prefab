@@ -324,7 +324,7 @@ GameObject:
   - component: {fileID: 1333655221138990153}
   - component: {fileID: 8429259098364895765}
   - component: {fileID: 3795280951547300932}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Mage
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -539,6 +539,9 @@ MonoBehaviour:
   maxHp: 0
   maxShield: 0
   maxEnergy: 0
+  currentHp: 0
+  currentShield: 0
+  currentEnergy: 0
   sliderHp: {fileID: 0}
   sliderShield: {fileID: 0}
   sliderEnergy: {fileID: 0}

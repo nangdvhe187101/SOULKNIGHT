@@ -259,7 +259,7 @@ GameObject:
   - component: {fileID: 5047858476487613591}
   - component: {fileID: 2758615963651602195}
   - component: {fileID: 7366674934136810535}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Knight
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -460,6 +460,9 @@ MonoBehaviour:
   maxHp: 0
   maxShield: 0
   maxEnergy: 0
+  currentHp: 0
+  currentShield: 0
+  currentEnergy: 0
   sliderHp: {fileID: 0}
   sliderShield: {fileID: 0}
   sliderEnergy: {fileID: 0}
