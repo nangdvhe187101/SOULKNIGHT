@@ -56,6 +56,9 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
-        transform.Translate(moveDirection * moveSpeed * Time.fixedDeltaTime);
+        if (moveDirection != Vector2.zero)
+            rb.linearVelocity = moveDirection * moveSpeed;
+        else
+            rb.linearVelocity = Vector2.zero; // dừng hẳn, không trôi
     }
 }

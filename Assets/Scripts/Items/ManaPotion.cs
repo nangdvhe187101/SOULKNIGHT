@@ -8,19 +8,10 @@ public class ManaPotion : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        PlayerStats stats = other.GetComponent<PlayerStats>();
-        if (stats != null)
-        {
-            if (stats.currentEnergy >= stats.maxEnergy)
-            {
-                Debug.Log("Mana đã đầy, không hồi!");
-                return;
-            }
+        if (PotionInventory.Instance != null)
+            PotionInventory.Instance.AddMana(manaAmount);
 
-            stats.HealEnergy(manaAmount);
-            Debug.Log($"Hồi {manaAmount} mana!");
-        }
-
+        Debug.Log($"Nhặt {manaAmount} bình mana, cộng vào kho!");
         Destroy(gameObject);
     }
 }

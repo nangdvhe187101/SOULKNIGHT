@@ -5,7 +5,7 @@ public class Bullet : MonoBehaviour
     private Vector2 direction;
     private float speed;
     public float lifetime = 3f;
-    public int damage = 10; // sát thương của đạn
+    public int damage = 10; 
 
     void Start()
     {
@@ -30,7 +30,6 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        // Chạm Enemy → gây sát thương
         EnemyBase enemy = other.GetComponent<EnemyBase>();
         if (enemy != null)
         {
@@ -39,7 +38,6 @@ public class Bullet : MonoBehaviour
             return;
         }
 
-        // Chạm tường → biến mất
         if (other.CompareTag("Wall"))
             Destroy(gameObject);
     }

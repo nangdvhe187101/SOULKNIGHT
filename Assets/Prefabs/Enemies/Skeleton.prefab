@@ -172,8 +172,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   enemyName: Skeleton
-  maxHP: 80
-  damage: 20
+  maxHP: 1
+  damage: 1
   moveSpeed: 2
   detectionRange: 6
   attackRange: 2

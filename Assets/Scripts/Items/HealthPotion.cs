@@ -8,20 +8,10 @@ public class HealthPotion : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        PlayerStats stats = other.GetComponent<PlayerStats>();
-        if (stats != null)
-        {
-            // Chỉ hồi nếu chưa đầy máu
-            if (stats.currentHp >= stats.maxHp)
-            {
-                Debug.Log("Máu đã đầy, không hồi!");
-                return;
-            }
+        if (PotionInventory.Instance != null)
+            PotionInventory.Instance.AddHp(healAmount);
 
-            stats.HealHP(healAmount);
-            Debug.Log($"Hồi {healAmount} máu!");
-        }
-
+        Debug.Log($"Nhặt {healAmount} bình máu, cộng vào kho!");
         Destroy(gameObject);
     }
 }

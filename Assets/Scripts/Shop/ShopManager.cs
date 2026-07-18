@@ -128,16 +128,13 @@ public class ShopManager : MonoBehaviour
         switch (item.itemType)
         {
             case ItemType.HpPotion:
-                int hp = PlayerPrefs.GetInt("PotionHp", 0);
-                PlayerPrefs.SetInt("PotionHp", hp + item.value);
+                if (PotionInventory.Instance != null) PotionInventory.Instance.AddHp(item.value);
                 break;
             case ItemType.ManaPotion:
-                int mana = PlayerPrefs.GetInt("PotionMana", 0);
-                PlayerPrefs.SetInt("PotionMana", mana + item.value);
+                if (PotionInventory.Instance != null) PotionInventory.Instance.AddMana(item.value);
                 break;
             case ItemType.ShieldPotion:
-                int shield = PlayerPrefs.GetInt("PotionShield", 0);
-                PlayerPrefs.SetInt("PotionShield", shield + item.value);
+                if (PotionInventory.Instance != null) PotionInventory.Instance.AddShield(item.value);
                 break;
         }
 

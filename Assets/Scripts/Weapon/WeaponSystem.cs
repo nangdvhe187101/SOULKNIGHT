@@ -21,6 +21,9 @@ public class WeaponSystem : MonoBehaviour
     [Header("Danh sách vũ khí có thể mua")]
     public ShopItem[] availableWeapons;
 
+    [Header("HUD")]
+    public BottomHudBar hudBar;
+
     private bool hasWeaponSlot2 = false;
 
     [Header("Cấu hình bắn - Slot 1 (runtime)")]
@@ -49,16 +52,21 @@ public class WeaponSystem : MonoBehaviour
         if (cameraShake == null)
             cameraShake = FindFirstObjectByType<CameraShake>();
 
+        if (hudBar == null)
+            hudBar = FindFirstObjectByType<BottomHudBar>();
+
         if (characterData != null)
         {
             fireRate1 = characterData.fireRate;
             damage1 = characterData.damage;
             bulletSpeed1 = characterData.bulletSpeed;
-
             if (characterData.bulletPrefab != null)
                 bulletPrefab1 = characterData.bulletPrefab;
 
             Debug.Log($"[{characterData.characterName}] fireRate={fireRate1} damage={damage1} speed={bulletSpeed1}");
+
+            if (hudBar != null)
+                hudBar.SetWeaponIcon(1, characterData.weaponIcon);
         }
 
         LoadWeaponSlot2();
@@ -67,8 +75,10 @@ public class WeaponSystem : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1)) SwitchToSlot(1);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) SwitchToSlot(2);
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+            SwitchToSlot(1);
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+            SwitchToSlot(2);
     }
 
     public void SwitchToSlot(int slot)
@@ -78,6 +88,7 @@ public class WeaponSystem : MonoBehaviour
             Debug.Log("Chưa mua vũ khí slot 2!");
             return;
         }
+
         currentSlot = slot;
         if (weaponSlot1 != null) weaponSlot1.SetActive(slot == 1);
         if (weaponSlot2 != null) weaponSlot2.SetActive(slot == 2);
@@ -89,9 +100,7 @@ public class WeaponSystem : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angle);
 
-        SpriteRenderer currentRenderer = currentSlot == 1
-            ? weaponSpriteRenderer1
-            : weaponSpriteRenderer2;
+        SpriteRenderer currentRenderer = currentSlot == 1 ? weaponSpriteRenderer1 : weaponSpriteRenderer2;
         if (currentRenderer != null)
             currentRenderer.flipY = direction.x < 0;
     }
@@ -120,7 +129,7 @@ public class WeaponSystem : MonoBehaviour
         Bullet bulletScript = bullet.GetComponent<Bullet>();
         if (bulletScript != null)
         {
-            bulletScript.damage = Mathf.RoundToInt(damage); // ép float → int, làm tròn
+            bulletScript.damage = Mathf.RoundToInt(damage); 
             bulletScript.Init(aimDirection, speed);
         }
 
@@ -149,18 +158,16 @@ public class WeaponSystem : MonoBehaviour
                 if (weaponSpriteRenderer2 != null)
                 {
                     weaponSpriteRenderer2.sprite = weapon.itemIcon;
-                    weaponSpriteRenderer2.transform.localScale = new Vector3(
-                        weapon.weaponScale.x,
-                        weapon.weaponScale.y,
-                        1f
-                    );
+                    weaponSpriteRenderer2.transform.localScale = new Vector3(weapon.weaponScale.x, weapon.weaponScale.y, 1f);
                 }
+
+                if (hudBar != null)
+                    hudBar.SetWeaponIcon(2, weapon.itemIcon);
 
                 bulletPrefab2 = weapon.bulletPrefab;
                 fireRate2 = weapon.fireRate;
                 bulletSpeed2 = weapon.bulletSpeed;
                 damage2 = weapon.damage;
-
                 hasWeaponSlot2 = true;
                 return;
             }
